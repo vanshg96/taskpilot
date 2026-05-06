@@ -13,10 +13,12 @@ function App() {
 
   const [token, setToken] = useState("");
 
+  const API = "https://taskpilot-production-89d9.up.railway.app";
+
   const handleLogin = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        `${API}/api/auth/login`,
         {
           email,
           password,
@@ -41,7 +43,7 @@ function App() {
   const fetchDashboard = async (token) => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/dashboard",
+        `${API}/api/dashboard`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -59,7 +61,7 @@ function App() {
   const fetchTasks = async (token) => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/tasks",
+        `${API}/api/tasks`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -77,7 +79,7 @@ function App() {
   const addTask = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/api/tasks",
+        `${API}/api/tasks`,
         {
           title,
           description,
